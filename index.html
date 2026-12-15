@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Arka — Smart envelope budgeting app & card for young people with irregular income. Interactive classroom prototype." />
+  <title>Arka — Your money, well connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e9eef5;
+      --bg-card-tint: #eef3f9;
+      --text-primary: #142238;
+      --text-secondary: #4a5b73;
+      --text-muted: #728299;
+      --brand-navy: #1b365d;
+      --brand-blue: #2b6cb0;
+      --brand-blue-hover: #1e4e8c;
+      --brand-accent: #3182ce;
+      --brand-soft: #dbeafe;
+      --border-color: #d6dfe9;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow-sm: 0 2px 8px rgba(20, 34, 56, 0.06);
+      --shadow-md: 0 10px 28px rgba(20, 34, 56, 0.09);
+      --shadow-lg: 0 22px 48px rgba(20, 34, 56, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-phone: 38px;
+    }
+
+    body.dark-mode {
+      --bg-page: #0d1522;
+      --bg-surface: #152033;
+      --bg-subtle: #1d2b42;
+      --bg-card-tint: #19263c;
+      --text-primary: #f1f5f9;
+      --text-secondary: #b4c2d6;
+      --text-muted: #7f91ab;
+      --brand-navy: #3b82f6;
+      --brand-blue: #3b82f6;
+      --brand-blue-hover: #60a5fa;
+      --brand-accent: #60a5fa;
+      --brand-soft: rgba(59, 130, 246, 0.18);
+      --border-color: #263650;
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.25s ease;
+    }
+
+    body.dark-mode header.navbar {
+      background: rgba(21, 32, 51, 0.88);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1b365d 0%, #2b6cb0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -0.03em;
+      box-shadow: 0 4px 12px rgba(43, 108, 176, 0.3);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-blue);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .lang-toggle {
+      background: var(--brand-soft);
+      border-color: transparent;
+      color: var(--brand-blue);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-soft);
+      color: var(--brand-blue);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 4.6vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      color: var(--text-primary);
+    }
+
+    .hero h1 span {
+      color: var(--brand-blue);
+    }
+
+    .hero p.lead {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1b365d 0%, #2b6cb0 100%);
+      color: #ffffff;
+      border: none;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(43, 108, 176, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(43, 108, 176, 0.36);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brand-blue);
+    }
+
+    .stat-item span {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* HERO VISUAL CARD */
+    .hero-showcase {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .virtual-card {
+      background: linear-gradient(135deg, #132847 0%, #1e4273 55%, #2b6cb0 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 16px 32px rgba(20, 34, 56, 0.25);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .virtual-card::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      top: -60px;
+      right: -50px;
+      pointer-events: none;
+    }
+
+    .vc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .vc-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 17px;
+    }
+
+    .vc-chip {
+      width: 38px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+      opacity: 0.85;
+    }
+
+    .vc-number {
+      font-family: monospace;
+      font-size: 17px;
+      letter-spacing: 0.14em;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .vc-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 12px;
+      opacity: 0.88;
+    }
+
+    .vc-bottom strong {
+      display: block;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+    }
+
+    .mini-envelopes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-env {
+      background: var(--bg-card-tint);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .mini-env-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .mini-bar {
+      height: 6px;
+      background: var(--border-color);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .mini-bar > div {
+      height: 100%;
+      background: var(--brand-blue);
+      border-radius: 99px;
+    }
+
+    /* SECTIONS GENERAL */
+    section.section {
+      padding: 68px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-kicker {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-blue);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    /* INTERACTIVE SIMULATOR SECTION */
+    .simulator-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr 410px;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .sim-controls h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .sim-controls p.persona-desc {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin-bottom: 22px;
+    }
+
+    .control-block {
+      background: var(--bg-card-tint);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .control-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .month-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .month-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+
+    .month-btn strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .month-btn span {
+      font-size: 13px;
+      color: var(--brand-blue);
+      font-weight: 700;
+    }
+
+    .month-btn.active {
+      border-color: var(--brand-blue);
+      background: var(--brand-soft);
+    }
+
+    .paycheck-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .paycheck-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .paycheck-input-wrap input {
+      width: 100%;
+      padding: 11px 34px 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .paycheck-input-wrap span {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .btn-deposit {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 20px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-deposit:hover {
+      background: var(--brand-blue-hover);
+    }
+
+    /* SLIDERS */
+    .slider-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .slider-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--brand-blue);
+      cursor: pointer;
+    }
+
+    /* EXPENSE ACTIONS */
+    .expense-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .expense-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-family: inherit;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .expense-btn:hover {
+      border-color: var(--brand-blue);
+      transform: translateY(-1px);
+    }
+
+    .expense-btn.highlight-demo {
+      border-color: var(--warning);
+      background: var(--warning-bg);
+    }
+
+    .exp-info strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .exp-info small {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .exp-price {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--brand-blue);
+    }
+
+    .sim-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .toggle-cover {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .toggle-cover input {
+      accent-color: var(--brand-blue);
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-sweep {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid transparent;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-sweep:hover {
+      border-color: var(--success);
+    }
+
+    /* SMARTPHONE MOCKUP */
+    .phone-frame {
+      background: #0f172a;
+      border-radius: var(--radius-phone);
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid #334155;
+      transition: transform 0.2s ease;
+    }
+
+    .phone-frame.shake {
+      animation: phoneShake 0.42s ease;
+    }
+
+    @keyframes phoneShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .phone-screen {
+      background: var(--bg-page);
+      border-radius: 26px;
+      padding: 18px 16px;
+      color: var(--text-primary);
+      min-height: 610px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .phone-notch {
+      width: 110px;
+      height: 18px;
+      background: #0f172a;
+      border-radius: 99px;
+      margin: -6px auto 4px;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-user {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .app-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .app-user-text small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .app-user-text strong {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .app-card-badge {
+      background: #1b365d;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .app-balance-box {
+      background: linear-gradient(135deg, #1b365d 0%, #2b6cb0 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .app-balance-box small {
+      font-size: 12px;
+      opacity: 0.85;
+      display: block;
+    }
+
+    .app-balance-amount {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 2px 0 6px;
+    }
+
+    .app-month-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    /* ALERT TOAST INSIDE PHONE */
+    .app-alert {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+      line-height: 1.4;
+    }
+
+    .app-alert.show {
+      display: block;
+    }
+
+    .app-alert.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .app-alert.success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    /* ENVELOPES LIST IN PHONE */
+    .envelopes-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .env-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 10px 11px;
+      transition: border-color 0.2s;
+    }
+
+    .env-card.empty-env {
+      border-color: var(--danger);
+    }
+
+    .env-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .env-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .env-progress {
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .env-progress-fill {
+      height: 100%;
+      background: var(--brand-blue);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* SAVINGS GOAL */
+    .goal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .goal-bar {
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .goal-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2b6cb0, #16a34a);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* TRANSACTION FEED */
+    .tx-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 10px 12px;
+      flex: 1;
+    }
+
+    .tx-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .tx-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 135px;
+      overflow-y: auto;
+    }
+
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .tx-item-left strong {
+      display: block;
+      font-weight: 700;
+    }
+
+    .tx-item-left span {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .tx-amt.neg { color: var(--text-primary); font-weight: 700; }
+    .tx-amt.pos { color: var(--success); font-weight: 800; }
+    .tx-amt.blk { color: var(--danger); font-weight: 800; }
+
+    /* HOW IT WORKS & COMPARISON */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--brand-soft);
+      color: var(--brand-blue);
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .step-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    /* COMPARISON */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .compare-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .compare-card.arka-side {
+      border: 2px solid var(--brand-blue);
+      background: var(--bg-card-tint);
+    }
+
+    .compare-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    /* PRICING / BUSINESS MODEL */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .plan-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plan-card.premium {
+      border: 2px solid var(--brand-blue);
+      position: relative;
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: var(--brand-blue);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .plan-price {
+      font-size: 34px;
+      font-weight: 800;
+      margin: 10px 0 18px;
+      color: var(--brand-blue);
+    }
+
+    .plan-price span {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item p {
+      margin-top: 12px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 36px 0;
+      margin-top: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    footer strong {
+      color: var(--text-primary);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .simulator-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .phone-frame {
+        max-width: 420px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .steps-grid,
+      .compare-grid,
+      .pricing-grid,
+      .slider-grid,
+      .expense-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo">
+        <div class="brand-mark">A</div>
+        <span class="brand-name">ARKA</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#demo" data-i18n="nav_demo">Live Demo</a>
+        <a href="#how" data-i18n="nav_how">How it works</a>
+        <a href="#business" data-i18n="nav_business">Plans & Model</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="themeBtn" class="btn-pill" type="button" aria-label="Toggle theme">🌙</button>
+        <button id="langBtn" class="btn-pill lang-toggle" type="button">ES / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge" data-i18n="hero_badge">Student & Youth Fintech Prototype</div>
+        <h1 data-i18n="hero_title">Your money, <span>well connected.</span></h1>
+        <p class="lead" data-i18n="hero_lead">
+          Irregular income from summer jobs or internships makes saving hard. Arka automatically splits every paycheck into smart digital envelopes connected to your payment card.
+        </p>
+        <div class="hero-actions">
+          <a href="#demo" class="btn-primary" data-i18n="hero_cta_primary">Try Interactive App ↓</a>
+          <a href="#how" class="btn-secondary" data-i18n="hero_cta_secondary">How it works</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>4</strong>
+            <span data-i18n="stat_1">Smart spending envelopes</span>
+          </div>
+          <div class="stat-item">
+            <strong>0 €</strong>
+            <span data-i18n="stat_2">Basic plan monthly fee</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span data-i18n="stat_3">Automatic overspend block</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="virtual-card">
+          <div class="vc-top">
+            <div class="vc-logo">
+              <span>ARKA</span>
+            </div>
+            <div class="vc-chip"></div>
+          </div>
+          <div class="vc-number">4921 •••• •••• 8042</div>
+          <div class="vc-bottom">
+            <div>
+              <span data-i18n="card_holder_lbl">CARDHOLDER</span>
+              <strong>LUCÍA NAVARRO</strong>
+            </div>
+            <div style="text-align: right;">
+              <span data-i18n="card_partner_lbl">ACTIVE ENVELOPE</span>
+              <strong data-i18n="card_active_env">AUTO-ROUTING</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-envelopes">
+          <div class="mini-env">
+            <div class="mini-env-top">
+              <span data-i18n="env_rent">🏠 Rent</span>
+              <span>40%</span>
+            </div>
+            <div class="mini-bar"><div style="width: 78%;"></div></div>
+          </div>
+          <div class="mini-env">
+            <div class="mini-env-top">
+              <span data-i18n="env_food">🥗 Food</span>
+              <span>25%</span>
+            </div>
+            <div class="mini-bar"><div style="width: 62%;"></div></div>
+          </div>
+          <div class="mini-env">
+            <div class="mini-env-top">
+              <span data-i18n="env_fun">🎉 Fun</span>
+              <span>15%</span>
+            </div>
+            <div class="mini-bar"><div style="width: 45%;"></div></div>
+          </div>
+          <div class="mini-env">
+            <div class="mini-env-top">
+              <span data-i18n="env_savings">🎯 Savings</span>
+              <span>20%</span>
+            </div>
+            <div class="mini-bar"><div style="width: 90%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DEMO -->
+  <section id="demo" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="demo_kicker">Interactive Prototype</div>
+        <h2 data-i18n="demo_title">Test Arka with a real-life summer example</h2>
+        <p data-i18n="demo_subtitle">
+          Meet Lucía (20), a university student working part-time during summer. Her paycheck changes every month. Deposit a salary and tap card payments to see how Arka protects her budget.
+        </p>
+      </div>
+
+      <div class="simulator-wrapper">
+        <!-- LEFT: CONTROLS -->
+        <div class="sim-controls">
+          <h3 data-i18n="sim_panel_title">1. Choose Lucía's irregular paycheck</h3>
+          <p class="persona-desc" data-i18n="sim_panel_hint">
+            Tip for demo: Select <strong>July (650 €)</strong>, click Deposit, and then try paying <strong>Monthly Rent (360 €)</strong> to see the overspending block in action.
+          </p>
+
+          <div class="control-block">
+            <span class="control-label" data-i18n="lbl_select_month">Select Summer Month or Custom Amount</span>
+            <div class="month-pills">
+              <button type="button" class="month-btn active" data-month="june" data-amount="900">
+                <strong data-i18n="month_june">June</strong>
+                <span>900 €</span>
+              </button>
+              <button type="button" class="month-btn" data-month="july" data-amount="650">
+                <strong data-i18n="month_july">July (Low)</strong>
+                <span>650 €</span>
+              </button>
+              <button type="button" class="month-btn" data-month="august" data-amount="1100">
+                <strong data-i18n="month_august">August (Peak)</strong>
+                <span>1,100 €</span>
+              </button>
+            </div>
+
+            <div class="paycheck-row">
+              <div class="paycheck-input-wrap">
+                <input type="number" id="paycheckInput" value="900" min="50" max="10000" step="10" />
+                <span>€</span>
+              </div>
+              <button type="button" id="depositBtn" class="btn-deposit" data-i18n="btn_deposit">Get Paid & Split</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label" data-i18n="lbl_split_rules">2. Envelope Split Rules (Auto-balanced to 100%)</span>
+            <div class="slider-grid">
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span data-i18n="env_rent">🏠 Rent</span>
+                  <span id="pct_rent">40%</span>
+                </div>
+                <input type="range" id="slider_rent" min="10" max="70" value="40" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span data-i18n="env_food">🥗 Food</span>
+                  <span id="pct_food">25%</span>
+                </div>
+                <input type="range" id="slider_food" min="5" max="50" value="25" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span data-i18n="env_fun">🎉 Fun</span>
+                  <span id="pct_fun">15%</span>
+                </div>
+                <input type="range" id="slider_fun" min="5" max="50" value="15" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span data-i18n="env_savings">🎯 Savings</span>
+                  <span id="pct_savings">20%</span>
+                </div>
+                <input type="range" id="slider_savings" min="5" max="60" value="20" />
+              </div>
+            </div>
+          </div>
+
+          <div class="control-block" style="margin-bottom: 0;">
+            <span class="control-label" data-i18n="lbl_card_payments">3. Pay with your Arka Card</span>
+            <div class="expense-grid">
+              <button type="button" class="expense-btn" data-env="food" data-amount="45" data-key="exp_groceries">
+                <div class="exp-info">
+                  <strong data-i18n="exp_groceries">Supermarket</strong>
+                  <small data-i18n="tag_food">Food envelope</small>
+                </div>
+                <span class="exp-price">-45 €</span>
+              </button>
+
+              <button type="button" class="expense-btn" data-env="fun" data-amount="12" data-key="exp_coffee">
+                <div class="exp-info">
+                  <strong data-i18n="exp_coffee">Coffee & Snacks</strong>
+                  <small data-i18n="tag_fun">Fun envelope</small>
+                </div>
+                <span class="exp-price">-12 €</span>
+              </button>
+
+              <button type="button" class="expense-btn highlight-demo" data-env="rent" data-amount="360" data-key="exp_rent">
+                <div class="exp-info">
+                  <strong data-i18n="exp_rent">Monthly Rent</strong>
+                  <small data-i18n="tag_rent">Rent envelope</small>
+                </div>
+                <span class="exp-price">-360 €</span>
+              </button>
+
+              <button type="button" class="expense-btn" data-env="fun" data-amount="55" data-key="exp_concert">
+                <div class="exp-info">
+                  <strong data-i18n="exp_concert">Concert Ticket</strong>
+                  <small data-i18n="tag_fun">Fun envelope</small>
+                </div>
+                <span class="exp-price">-55 €</span>
+              </button>
+
+              <button type="button" class="expense-btn" data-env="fun" data-amount="85" data-key="exp_sneakers">
+                <div class="exp-info">
+                  <strong data-i18n="exp_sneakers">New Sneakers</strong>
+                  <small data-i18n="tag_fun">Fun envelope</small>
+                </div>
+                <span class="exp-price">-85 €</span>
+              </button>
+
+              <button type="button" class="expense-btn" data-env="food" data-amount="28" data-key="exp_dinner">
+                <div class="exp-info">
+                  <strong data-i18n="exp_dinner">Dinner Out</strong>
+                  <small data-i18n="tag_food">Food envelope</small>
+                </div>
+                <span class="exp-price">-28 €</span>
+              </button>
+            </div>
+
+            <div class="sim-footer-actions">
+              <label class="toggle-cover">
+                <input type="checkbox" id="autoCoverCheck" />
+                <span data-i18n="lbl_autocover">Auto-cover missing Rent/Food from Fun</span>
+              </label>
+
+              <button type="button" id="sweepBtn" class="btn-sweep" data-i18n="btn_sweep">End of Month → Sweep to Goal</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SMARTPHONE PREVIEW -->
+        <div class="phone-frame" id="phoneFrame">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+
+            <div class="app-header">
+              <div class="app-user">
+                <div class="app-avatar">L</div>
+                <div class="app-user-text">
+                  <small data-i18n="app_welcome">Welcome back,</small>
+                  <strong>Lucía Navarro</strong>
+                </div>
+              </div>
+              <span class="app-card-badge">VISA • 8042</span>
+            </div>
+
+            <div class="app-balance-box">
+              <small data-i18n="app_total_bal">Total Available Balance</small>
+              <div class="app-balance-amount" id="totalBalanceDisplay">900.00 €</div>
+              <span class="app-month-tag" id="activeMonthBadge">June Paycheck • Auto-split</span>
+            </div>
+
+            <div class="app-alert" id="appAlert"></div>
+
+            <div class="envelopes-list">
+              <div class="env-card" id="card_rent">
+                <div class="env-head">
+                  <span data-i18n="env_rent">🏠 Rent</span>
+                  <span id="badge_rent">40%</span>
+                </div>
+                <div class="env-val" id="bal_rent">360.00 €</div>
+                <div class="env-progress"><div class="env-progress-fill" id="bar_rent" style="width:100%"></div></div>
+              </div>
+
+              <div class="env-card" id="card_food">
+                <div class="env-head">
+                  <span data-i18n="env_food">🥗 Food</span>
+                  <span id="badge_food">25%</span>
+                </div>
+                <div class="env-val" id="bal_food">225.00 €</div>
+                <div class="env-progress"><div class="env-progress-fill" id="bar_food" style="width:100%"></div></div>
+              </div>
+
+              <div class="env-card" id="card_fun">
+                <div class="env-head">
+                  <span data-i18n="env_fun">🎉 Fun</span>
+                  <span id="badge_fun">15%</span>
+                </div>
+                <div class="env-val" id="bal_fun">135.00 €</div>
+                <div class="env-progress"><div class="env-progress-fill" id="bar_fun" style="width:100%"></div></div>
+              </div>
+
+              <div class="env-card" id="card_savings">
+                <div class="env-head">
+                  <span data-i18n="env_savings">🎯 Savings</span>
+                  <span id="badge_savings">20%</span>
+                </div>
+                <div class="env-val" id="bal_savings">180.00 €</div>
+                <div class="env-progress"><div class="env-progress-fill" id="bar_savings" style="width:100%"></div></div>
+              </div>
+            </div>
+
+            <div class="goal-card">
+              <div class="goal-top">
+                <span data-i18n="goal_title">✈️ Lisbon Summer Trip Goal</span>
+                <span id="goalAmountText">180 € / 400 €</span>
+              </div>
+              <div class="goal-bar">
+                <div class="goal-bar-fill" id="goalBarFill" style="width: 45%;"></div>
+              </div>
+            </div>
+
+            <div class="tx-box">
+              <div class="tx-title" data-i18n="tx_recent">Recent Card Activity</div>
+              <ul class="tx-list" id="txList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="how_kicker">Simple Process</div>
+        <h2 data-i18n="how_title">Three steps to stress-free money</h2>
+        <p data-i18n="how_subtitle">Designed for students, interns, and young workers who do not earn a fixed monthly salary.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 data-i18n="step1_title">You get paid</h3>
+          <p data-i18n="step1_desc">Whether you earn 400 € one month or 1,100 € the next, Arka detects your incoming transfer automatically.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 data-i18n="step2_title">Arka splits into envelopes</h3>
+          <p data-i18n="step2_desc">Your money is instantly divided by your rules into Rent, Food, Fun, and Savings before you can accidentally spend it.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 data-i18n="step3_title">Pay with your smart card</h3>
+          <p data-i18n="step3_desc">Pay in shops, online, or with Apple Pay & Google Pay. If an envelope runs out, Arka warns you and blocks overspending.</p>
+        </div>
+      </div>
+
+      <!-- COMPARISON -->
+      <div style="margin-top: 48px;" class="compare-grid">
+        <div class="compare-card">
+          <h3 data-i18n="comp_without_title">❌ Without Arka</h3>
+          <ul class="compare-list">
+            <li data-i18n="comp_w1">All your money sits in one single balance, creating a false sense of wealth.</li>
+            <li data-i18n="comp_w2">Weekend fun accidentally eats into next month's rent money.</li>
+            <li data-i18n="comp_w3">Saving only happens "if anything is left" at the end of the month (usually zero).</li>
+          </ul>
+        </div>
+        <div class="compare-card arka-side">
+          <h3 data-i18n="comp_with_title">✅ With Arka</h3>
+          <ul class="compare-list">
+            <li data-i18n="comp_a1">Every euro has a clear job the exact second your paycheck arrives.</li>
+            <li data-i18n="comp_a2">Card controls block payments if a category envelope is empty, protecting your essentials.</li>
+            <li data-i18n="comp_a3">Unspent money sweeps automatically into your travel or emergency goals.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS MODEL / PLANS -->
+  <section id="business" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="biz_kicker">Sustainable Business Model</div>
+        <h2 data-i18n="biz_title">Free for students, profitable through smart partnerships</h2>
+        <p data-i18n="biz_subtitle">Arka earns a small interchange fee from merchants when you pay by card, partner brand discounts, and an optional Premium tier.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <h3 data-i18n="plan_free_name">Arka Basic</h3>
+          <div class="plan-price">0 € <span data-i18n="per_month">/ month</span></div>
+          <ul class="plan-features">
+            <li data-i18n="pf_1">✓ Up to 4 automatic money envelopes</li>
+            <li data-i18n="pf_2">✓ Virtual & physical Visa/Mastercard debit card</li>
+            <li data-i18n="pf_3">✓ Real-time overspending alerts & card block</li>
+            <li data-i18n="pf_4">✓ Basic youth discounts on transport & food</li>
+          </ul>
+        </div>
+
+        <div class="plan-card premium">
+          <span class="plan-badge" data-i18n="plan_badge">Inside Premium</span>
+          <h3 data-i18n="plan_prem_name">Arka Plus</h3>
+          <div class="plan-price">2.99 € <span data-i18n="per_month">/ month</span></div>
+          <ul class="plan-features">
+            <li data-i18n="pp_1">★ Unlimited custom envelopes & shared flatmate vaults</li>
+            <li data-i18n="pp_2">★ Personalized monthly spending reports & AI tips</li>
+            <li data-i18n="pp_3">★ Exclusive cashback & partner brand discounts</li>
+            <li data-i18n="pp_4">★ Automatic spare-change round-ups to savings goals</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="faq_kicker">Questions & Answers</div>
+        <h2 data-i18n="faq_title">Everything you might ask in class</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary data-i18n="faq1_q">Is Arka a bank?</summary>
+          <p data-i18n="faq1_a">No. Arka is a financial technology app. We partner with a licensed Electronic Money Institution (Banking-as-a-Service) that issues the Visa/Mastercard and holds user funds under European regulation.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq2_q">Is my money safe?</summary>
+          <p data-i18n="faq2_a">Yes. User funds are safeguarded in segregated accounts by our regulated financial partner, and the card can be frozen in one tap inside the app.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq3_q">What happens if I earn less money one month?</summary>
+          <p data-i18n="faq3_a">Because Arka divides your income by percentages (for example 40% Rent, 25% Food, 15% Fun, 20% Savings), the envelopes adapt automatically to whatever amount you receive.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p><strong data-i18n="footer_title">ARKA — Innovation App Project Prototype</strong></p>
+      <p style="margin-top: 6px;" data-i18n="footer_disclaimer">
+        Academic demonstration prototype. Simulated balances, virtual card numbers, and Lucía's summer scenario are fictional examples created for educational presentation purposes.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        nav_demo: "Live Demo",
+        nav_how: "How it works",
+        nav_business: "Plans & Model",
+        nav_faq: "FAQ",
+        hero_badge: "Student & Youth Fintech Prototype",
+        hero_title: "Your money, <span>well connected.</span>",
+        hero_lead: "Irregular income from summer jobs or internships makes saving hard. Arka automatically splits every paycheck into smart digital envelopes connected to your payment card.",
+        hero_cta_primary: "Try Interactive App ↓",
+        hero_cta_secondary: "How it works",
+        stat_1: "Smart spending envelopes",
+        stat_2: "Basic plan monthly fee",
+        stat_3: "Automatic overspend block",
+        card_holder_lbl: "CARDHOLDER",
+        card_partner_lbl: "ACTIVE ENVELOPE",
+        card_active_env: "AUTO-ROUTING",
+        env_rent: "🏠 Rent",
+        env_food: "🥗 Food",
+        env_fun: "🎉 Fun",
+        env_savings: "🎯 Savings",
+        demo_kicker: "Interactive Prototype",
+        demo_title: "Test Arka with a real-life summer example",
+        demo_subtitle: "Meet Lucía (20), a university student working part-time during summer. Her paycheck changes every month. Deposit a salary and tap card payments to see how Arka protects her budget.",
+        sim_panel_title: "1. Choose Lucía's irregular paycheck",
+        sim_panel_hint: "Tip for demo: Select <strong>July (650 €)</strong>, click Deposit, and then try paying <strong>Monthly Rent (360 €)</strong> to see the overspending block in action.",
+        lbl_select_month: "Select Summer Month or Custom Amount",
+        month_june: "June",
+        month_july: "July (Low)",
+        month_august: "August (Peak)",
+        btn_deposit: "Get Paid & Split",
+        lbl_split_rules: "2. Envelope Split Rules (Auto-balanced to 100%)",
+        lbl_card_payments: "3. Pay with your Arka Card",
+        exp_groceries: "Supermarket",
+        exp_coffee: "Coffee & Snacks",
+        exp_rent: "Monthly Rent",
+        exp_concert: "Concert Ticket",
+        exp_sneakers: "New Sneakers",
+        exp_dinner: "Dinner Out",
+        tag_food: "Food envelope",
+        tag_fun: "Fun envelope",
+        tag_rent: "Rent envelope",
+        lbl_autocover: "Auto-cover missing Rent/Food from Fun",
+        btn_sweep: "End of Month → Sweep to Goal",
+        app_welcome: "Welcome back,",
+        app_total_bal: "Total Available Balance",
+        goal_title: "✈️ Lisbon Summer Trip Goal",
+        tx_recent: "Recent Card Activity",
+        how_kicker: "Simple Process",
+        how_title: "Three steps to stress-free money",
+        how_subtitle: "Designed for students, interns, and young workers who do not earn a fixed monthly salary.",
+        step1_title: "You get paid",
+        step1_desc: "Whether you earn 400 € one month or 1,100 € the next, Arka detects your incoming transfer automatically.",
+        step2_title: "Arka splits into envelopes",
+        step2_desc: "Your money is instantly divided by your rules into Rent, Food, Fun, and Savings before you can accidentally spend it.",
+        step3_title: "Pay with your smart card",
+        step3_desc: "Pay in shops, online, or with Apple Pay & Google Pay. If an envelope runs out, Arka warns you and blocks overspending.",
+        comp_without_title: "❌ Without Arka",
+        comp_w1: "All your money sits in one single balance, creating a false sense of wealth.",
+        comp_w2: "Weekend fun accidentally eats into next month's rent money.",
+        comp_w3: "Saving only happens 'if anything is left' at the end of the month (usually zero).",
+        comp_with_title: "✅ With Arka",
+        comp_a1: "Every euro has a clear job the exact second your paycheck arrives.",
+        comp_a2: "Card controls block payments if a category envelope is empty, protecting your essentials.",
+        comp_a3: "Unspent money sweeps automatically into your travel or emergency goals.",
+        biz_kicker: "Sustainable Business Model",
+        biz_title: "Free for students, profitable through smart partnerships",
+        biz_subtitle: "Arka earns a small interchange fee from merchants when you pay by card, partner brand discounts, and an optional Premium tier.",
+        plan_free_name: "Arka Basic",
+        per_month: "/ month",
+        pf_1: "✓ Up to 4 automatic money envelopes",
+        pf_2: "✓ Virtual & physical Visa/Mastercard debit card",
+        pf_3: "✓ Real-time overspending alerts & card block",
+        pf_4: "✓ Basic youth discounts on transport & food",
+        plan_badge: "Inside Premium",
+        plan_prem_name: "Arka Plus",
+        pp_1: "★ Unlimited custom envelopes & shared flatmate vaults",
+        pp_2: "★ Personalized monthly spending reports & AI tips",
+        pp_3: "★ Exclusive cashback & partner brand discounts",
+        pp_4: "★ Automatic spare-change round-ups to savings goals",
+        faq_kicker: "Questions & Answers",
+        faq_title: "Everything you might ask in class",
+        faq1_q: "Is Arka a bank?",
+        faq1_a: "No. Arka is a financial technology app. We partner with a licensed Electronic Money Institution (Banking-as-a-Service) that issues the Visa/Mastercard and holds user funds under European regulation.",
+        faq2_q: "Is my money safe?",
+        faq2_a: "Yes. User funds are safeguarded in segregated accounts by our regulated financial partner, and the card can be frozen in one tap inside the app.",
+        faq3_q: "What happens if I earn less money one month?",
+        faq3_a: "Because Arka divides your income by percentages (for example 40% Rent, 25% Food, 15% Fun, 20% Savings), the envelopes adapt automatically to whatever amount you receive.",
+        footer_title: "ARKA — Innovation App Project Prototype",
+        footer_disclaimer: "Academic demonstration prototype. Simulated balances, virtual card numbers, and Lucía's summer scenario are fictional examples created for educational presentation purposes."
+      },
+      es: {
+        nav_demo: "Demo en vivo",
+        nav_how: "Cómo funciona",
+        nav_business: "Planes y Modelo",
+        nav_faq: "Preguntas",
+        hero_badge: "Prototipo Fintech para Jóvenes y Estudiantes",
+        hero_title: "Tu dinero, <span>bien conectado.</span>",
+        hero_lead: "Los ingresos irregulares de trabajos de verano o prácticas dificultan ahorrar. Arka reparte cada cobro automáticamente en sobres digitales conectados a tu tarjeta.",
+        hero_cta_primary: "Probar App Interactiva ↓",
+        hero_cta_secondary: "Cómo funciona",
+        stat_1: "Sobres inteligentes de gasto",
+        stat_2: "Cuota mensual del plan básico",
+        stat_3: "Bloqueo automático de sobregasto",
+        card_holder_lbl: "TITULAR",
+        card_partner_lbl: "SOBRE ACTIVO",
+        card_active_env: "REPARTO AUTO",
+        env_rent: "🏠 Alquiler",
+        env_food: "🥗 Comida",
+        env_fun: "🎉 Ocio",
+        env_savings: "🎯 Ahorro",
+        demo_kicker: "Prototipo Interactivo",
+        demo_title: "Prueba Arka con un ejemplo real de verano",
+        demo_subtitle: "Conoce a Lucía (20 años), estudiante universitaria con trabajo temporal en verano. Su sueldo cambia cada mes. Ingresa una nómina y pulsa pagos con tarjeta para ver cómo Arka protege su dinero.",
+        sim_panel_title: "1. Elige el cobro irregular de Lucía",
+        sim_panel_hint: "Truco para la demo: Selecciona <strong>Julio (650 €)</strong>, pulsa Cobrar y Repartir, y luego intenta pagar el <strong>Alquiler (360 €)</strong> para ver el bloqueo por falta de saldo.",
+        lbl_select_month: "Selecciona un mes de verano o importe libre",
+        month_june: "Junio",
+        month_july: "Julio (Bajo)",
+        month_august: "Agosto (Alto)",
+        btn_deposit: "Cobrar y Repartir",
+        lbl_split_rules: "2. Porcentaje de cada sobre (Ajuste automático al 100%)",
+        lbl_card_payments: "3. Paga con tu tarjeta Arka",
+        exp_groceries: "Supermercado",
+        exp_coffee: "Café y merienda",
+        exp_rent: "Alquiler mensual",
+        exp_concert: "Entrada concierto",
+        exp_sneakers: "Zapatillas nuevas",
+        exp_dinner: "Cena fuera",
+        tag_food: "Sobre Comida",
+        tag_fun: "Sobre Ocio",
+        tag_rent: "Sobre Alquiler",
+        lbl_autocover: "Cubrir falta en Alquiler/Comida usando Ocio",
+        btn_sweep: "Fin de mes → Pasar sobrante a Meta",
+        app_welcome: "Hola de nuevo,",
+        app_total_bal: "Saldo Total Disponible",
+        goal_title: "✈️ Meta Viaje a Lisboa",
+        tx_recent: "Últimos movimientos",
+        how_kicker: "Proceso Sencillo",
+        how_title: "Tres pasos para controlar tu dinero sin estrés",
+        how_subtitle: "Pensado para estudiantes, becarios y jóvenes que no tienen un sueldo fijo todos los meses.",
+        step1_title: "1. Recibes tu pago",
+        step1_desc: "Cobres 400 € un mes o 1.100 € al siguiente, Arka detecta tu ingreso automáticamente.",
+        step2_title: "2. Arka lo divide en sobres",
+        step2_desc: "Tu dinero se reparte al instante según tus reglas en Alquiler, Comida, Ocio y Ahorro antes de gastarlo sin querer.",
+        step3_title: "3. Pagas con tu tarjeta",
+        step3_desc: "Paga en tiendas, online o con Apple Pay y Google Pay. Si un sobre se vacía, Arka te avisa y bloquea el pago.",
+        comp_without_title: "❌ Sin Arka",
+        comp_w1: "Todo el dinero está mezclado en un único saldo y parece que tienes más de lo real.",
+        comp_w2: "El ocio del fin de semana se acaba comiendo el dinero del alquiler.",
+        comp_w3: "Solo ahorras 'si sobra algo' a final de mes (casi nunca).",
+        comp_with_title: "✅ Con Arka",
+        comp_a1: "Cada euro tiene una función clara en el mismo segundo en que cobras.",
+        comp_a2: "La tarjeta bloquea el pago si el sobre está vacío, protegiendo tus gastos básicos.",
+        comp_a3: "El dinero que no gastas pasa directo a tu meta de viaje o colchón de emergencia.",
+        biz_kicker: "Modelo de Negocio Sostenible",
+        biz_title: "Gratis para jóvenes, rentable mediante acuerdos inteligentes",
+        biz_subtitle: "Arka gana una pequeña comisión de los comercios al pagar con tarjeta, descuentos de marcas asociadas y un plan Premium opcional.",
+        plan_free_name: "Arka Básico",
+        per_month: "/ mes",
+        pf_1: "✓ Hasta 4 sobres automáticos de dinero",
+        pf_2: "✓ Tarjeta de débito virtual y física Visa/Mastercard",
+        pf_3: "✓ Avisos en tiempo real y bloqueo por sobre vacío",
+        pf_4: "✓ Descuentos básicos para jóvenes en transporte y comida",
+        plan_badge: "Inside Premium",
+        plan_prem_name: "Arka Plus",
+        pp_1: "★ Sobres ilimitados y botes compartidos para pisos",
+        pp_2: "★ Informes mensuales personalizados y consejos",
+        pp_3: "★ Cashback exclusivo y mayores descuentos en marcas",
+        pp_4: "★ Redondeo automático de compras hacia tus metas",
+        faq_kicker: "Preguntas Frecuentes",
+        faq_title: "Todo lo que pueden preguntarte en clase",
+        faq1_q: "¿Arka es un banco?",
+        faq1_a: "No. Arka es una aplicación tecnológica. Nos asociamos con una Entidad de Dinero Electrónico autorizada (Banking-as-a-Service) que emite la tarjeta Visa/Mastercard y custodia el dinero bajo regulación europea.",
+        faq2_q: "¿Está seguro mi dinero?",
+        faq2_a: "Sí. El dinero está protegido en cuentas segregadas por nuestro socio financiero regulado, y puedes congelar la tarjeta con un toque desde la app.",
+        faq3_q: "¿Qué pasa si un mes cobro menos dinero?",
+        faq3_a: "Como Arka divide tus ingresos por porcentajes (por ejemplo 40% Alquiler, 25% Comida, 15% Ocio, 20% Ahorro), los sobres se adaptan automáticamente a la cantidad que recibas.",
+        footer_title: "ARKA — Prototipo de Proyecto de Innovación",
+        footer_disclaimer: "Prototipo académico de demostración. Los saldos simulados, números de tarjeta y el caso de verano de Lucía son ejemplos ficticios creados para su exposición en clase."
+      }
+    };
+
+    let currentLang = localStorage.getItem("arka_lang") || "en";
+
+    const state = {
+      monthLabel: { en: "June Paycheck • Auto-split", es: "Nómina Junio • Reparto auto" },
+      splits: { rent: 40, food: 25, fun: 15, savings: 20 },
+      initial: { rent: 360, food: 225, fun: 135, savings: 180 },
+      balances: { rent: 360, food: 225, fun: 135, savings: 180 },
+      goalCurrent: 180,
+      goalTarget: 400,
+      transactions: []
+    };
+
+    function formatEur(val) {
+      return val.toFixed(2) + " €";
+    }
+
+    function showAlert(msg, type) {
+      const box = document.getElementById("appAlert");
+      box.textContent = msg;
+      box.className = "app-alert show " + type;
+      if (type === "error") {
+        const frame = document.getElementById("phoneFrame");
+        frame.classList.remove("shake");
+        void frame.offsetWidth;
+        frame.classList.add("shake");
+      }
+    }
+
+    function hideAlert() {
+      document.getElementById("appAlert").className = "app-alert";
+    }
+
+    function addTx(titleEn, titleEs, subEn, subEs, amountText, type) {
+      state.transactions.unshift({ titleEn, titleEs, subEn, subEs, amountText, type });
+      if (state.transactions.length > 8) state.transactions.pop();
+      renderTransactions();
+    }
+
+    function renderTransactions() {
+      const list = document.getElementById("txList");
+      list.innerHTML = "";
+      state.transactions.forEach(tx => {
+        const li = document.createElement("li");
+        li.className = "tx-item";
+        const title = currentLang === "en" ? tx.titleEn : tx.titleEs;
+        const sub = currentLang === "en" ? tx.subEn : tx.subEs;
+        li.innerHTML = `
+          <div class="tx-item-left">
+            <strong>${title}</strong>
+            <span>${sub}</span>
+          </div>
+          <span class="tx-amt ${tx.type}">${tx.amountText}</span>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function renderUI() {
+      const total = state.balances.rent + state.balances.food + state.balances.fun + state.balances.savings;
+      document.getElementById("totalBalanceDisplay").textContent = formatEur(total);
+      document.getElementById("activeMonthBadge").textContent = state.monthLabel[currentLang];
+
+      ["rent", "food", "fun", "savings"].forEach(env => {
+        const bal = state.balances[env];
+        const init = state.initial[env] || 1;
+        const pctWidth = Math.max(0, Math.min(100, (bal / init) * 100));
+        document.getElementById("bal_" + env).textContent = formatEur(bal);
+        document.getElementById("badge_" + env).textContent = state.splits[env] + "%";
+        document.getElementById("bar_" + env).style.width = pctWidth + "%";
+
+        const card = document.getElementById("card_" + env);
+        if (bal <= 0.01) {
+          card.classList.add("empty-env");
+        } else {
+          card.classList.remove("empty-env");
+        }
+      });
+
+      const goalPct = Math.min(100, (state.goalCurrent / state.goalTarget) * 100);
+      document.getElementById("goalAmountText").textContent = `${Math.round(state.goalCurrent)} € / ${state.goalTarget} €`;
+      document.getElementById("goalBarFill").style.width = goalPct + "%";
+
+      renderTransactions();
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("arka_lang", lang);
+      document.documentElement.lang = lang;
+      document.getElementById("langBtn").textContent = lang === "en" ? "🌐 ES" : "🌐 EN";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+      renderUI();
+    }
+
+    function depositPaycheck(amount, monthKey) {
+      if (isNaN(amount) || amount <= 0) return;
+      hideAlert();
+
+      const names = {
+        june: { en: "June Paycheck • Auto-split", es: "Nómina Junio • Reparto auto" },
+        july: { en: "July Paycheck (Low) • Auto-split", es: "Nómina Julio (Baja) • Reparto auto" },
+        august: { en: "August Paycheck (Peak) • Auto-split", es: "Nómina Agosto (Alta) • Reparto auto" },
+        custom: { en: "Custom Paycheck • Auto-split", es: "Ingreso Personalizado • Reparto auto" }
+      };
+
+      state.monthLabel = names[monthKey] || names.custom;
+
+      ["rent", "food", "fun", "savings"].forEach(env => {
+        const share = +(amount * (state.splits[env] / 100)).toFixed(2);
+        state.initial[env] = share;
+        state.balances[env] = share;
+      });
+
+      state.goalCurrent = state.balances.savings;
+
+      addTx(
+        "Paycheck Deposited",
+        "Ingreso recibido",
+        "Auto-split into 4 envelopes",
+        "Repartido en 4 sobres",
+        "+" + amount.toFixed(2) + " €",
+        "pos"
+      );
+
+      showAlert(
+        currentLang === "en"
+          ? `✅ ${amount.toFixed(0)} € split automatically into your 4 envelopes!`
+          : `✅ ¡${amount.toFixed(0)} € repartidos automáticamente en tus 4 sobres!`,
+        "success"
+      );
+
+      renderUI();
+    }
+
+    // Month preset buttons
+    document.querySelectorAll(".month-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".month-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const amt = parseFloat(btn.getAttribute("data-amount"));
+        const mKey = btn.getAttribute("data-month");
+        document.getElementById("paycheckInput").value = amt;
+        depositPaycheck(amt, mKey);
+      });
+    });
+
+    // Deposit button
+    document.getElementById("depositBtn").addEventListener("click", () => {
+      const val = parseFloat(document.getElementById("paycheckInput").value);
+      document.querySelectorAll(".month-btn").forEach(b => b.classList.remove("active"));
+      depositPaycheck(val, "custom");
+    });
+
+    // Sliders balancing
+    const keys = ["rent", "food", "fun", "savings"];
+    keys.forEach(changedKey => {
+      document.getElementById("slider_" + changedKey).addEventListener("input", e => {
+        const newVal = parseInt(e.target.value, 10);
+        state.splits[changedKey] = newVal;
+        let remaining = 100 - newVal;
+        const others = keys.filter(k => k !== changedKey);
+        const othersSum = others.reduce((acc, k) => acc + state.splits[k], 0);
+
+        if (othersSum === 0) {
+          others.forEach((k, idx) => {
+            state.splits[k] = idx === 0 ? remaining : 0;
+          });
+        } else {
+          let distributed = 0;
+          others.forEach((k, idx) => {
+            if (idx === others.length - 1) {
+              state.splits[k] = Math.max(0, remaining - distributed);
+            } else {
+              const prop = Math.round((state.splits[k] / othersSum) * remaining);
+              state.splits[k] = prop;
+              distributed += prop;
+            }
+          });
+        }
+
+        keys.forEach(k => {
+          document.getElementById("slider_" + k).value = state.splits[k];
+          document.getElementById("pct_" + k).textContent = state.splits[k] + "%";
+        });
+      });
+    });
+
+    // Card payments
+    document.querySelectorAll(".expense-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const env = btn.getAttribute("data-env");
+        const amount = parseFloat(btn.getAttribute("data-amount"));
+        const expKey = btn.getAttribute("data-key");
+        const titleEn = translations.en[expKey];
+        const titleEs = translations.es[expKey];
+        const autoCover = document.getElementById("autoCoverCheck").checked;
+
+        const envNames = {
+          rent: { en: "Rent", es: "Alquiler" },
+          food: { en: "Food", es: "Comida" },
+          fun: { en: "Fun", es: "Ocio" },
+          savings: { en: "Savings", es: "Ahorro" }
+        };
+
+        if (state.balances[env] >= amount) {
+          state.balances[env] = +(state.balances[env] - amount).toFixed(2);
+          addTx(
+            titleEn,
+            titleEs,
+            `${envNames[env].en} envelope`,
+            `Sobre ${envNames[env].es}`,
+            "-" + amount.toFixed(2) + " €",
+            "neg"
+          );
+          showAlert(
+            currentLang === "en"
+              ? `💳 Paid ${amount} € from ${envNames[env].en} (${state.balances[env].toFixed(2)} € left).`
+              : `💳 Pagados ${amount} € desde ${envNames[env].es} (quedan ${state.balances[env].toFixed(2)} €).`,
+            "success"
+          );
+        } else if (autoCover && (env === "rent" || env === "food") && (state.balances[env] + state.balances.fun) >= amount) {
+          const deficit = +(amount - state.balances[env]).toFixed(2);
+          state.balances[env] = 0;
+          state.balances.fun = +(state.balances.fun - deficit).toFixed(2);
+          addTx(
+            titleEn + " (Auto-covered)",
+            titleEs + " (Cubierto con Ocio)",
+            `Used ${deficit.toFixed(2)} € from Fun`,
+            `Usados ${deficit.toFixed(2)} € de Ocio`,
+            "-" + amount.toFixed(2) + " €",
+            "neg"
+          );
+          showAlert(
+            currentLang === "en"
+              ? `⚡ Covered missing ${deficit.toFixed(2)} € using your Fun envelope. Savings stays untouched!`
+              : `⚡ Faltaban ${deficit.toFixed(2)} € y se cubrieron con el sobre Ocio. ¡Tu ahorro sigue intacto!`,
+            "success"
+          );
+        } else {
+          const missing = (amount - state.balances[env]).toFixed(2);
+          addTx(
+            titleEn + " (Blocked)",
+            titleEs + " (Bloqueado)",
+            `Insufficient ${envNames[env].en} balance`,
+            `Saldo insuficiente en ${envNames[env].es}`,
+            "BLOCKED",
+            "blk"
+          );
+          showAlert(
+            currentLang === "en"
+              ? `🚫 Payment blocked! ${envNames[env].en} only has ${state.balances[env].toFixed(2)} € (missing ${missing} €). Savings & other envelopes are protected.`
+              : `🚫 ¡Pago bloqueado! En ${envNames[env].es} solo tienes ${state.balances[env].toFixed(2)} € (faltan ${missing} €). Tu ahorro está protegido.`,
+            "error"
+          );
+        }
+
+        renderUI();
+      });
+    });
+
+    // End of month sweep
+    document.getElementById("sweepBtn").addEventListener("click", () => {
+      const leftover = +(state.balances.food + state.balances.fun).toFixed(2);
+      if (leftover <= 0) {
+        showAlert(
+          currentLang === "en"
+            ? "ℹ️ No leftover balance in Food or Fun to sweep right now."
+            : "ℹ️ No queda saldo sobrante en Comida u Ocio para transferir ahora.",
+          "error"
+        );
+        return;
+      }
+      state.balances.food = 0;
+      state.balances.fun = 0;
+      state.balances.savings = +(state.balances.savings + leftover).toFixed(2);
+      state.goalCurrent = +(state.goalCurrent + leftover).toFixed(2);
+
+      addTx(
+        "End-of-Month Sweep",
+        "Cierre de mes automático",
+        "Leftover moved to Lisbon Goal",
+        "Sobrante movido a Meta Lisboa",
+        "+" + leftover.toFixed(2) + " €",
+        "pos"
+      );
+
+      showAlert(
+        currentLang === "en"
+          ? `🎯 Swept ${leftover.toFixed(2)} € of unspent Food & Fun into your Lisbon Trip goal!`
+          : `🎯 ¡Has movido ${leftover.toFixed(2)} € sobrantes de Comida y Ocio a tu meta de Lisboa!`,
+        "success"
+      );
+      renderUI();
+    });
+
+    // Language toggle
+    document.getElementById("langBtn").addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "es" : "en");
+    });
+
+    // Theme toggle
+    const themeBtn = document.getElementById("themeBtn");
+    function setTheme(dark) {
+      document.body.classList.toggle("dark-mode", dark);
+      themeBtn.textContent = dark ? "☀️" : "🌙";
+      localStorage.setItem("arka_theme", dark ? "dark" : "light");
+    }
+
+    const savedTheme = localStorage.getItem("arka_theme");
+    if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      setTheme(true);
+    }
+
+    themeBtn.addEventListener("click", () => {
+      setTheme(!document.body.classList.contains("dark-mode"));
+    });
+
+    // Initialize default state
+    addTx(
+      "June Paycheck Deposited",
+      "Nómina de Junio ingresada",
+      "Auto-split into 4 envelopes",
+      "Repartido en 4 sobres",
+      "+900.00 €",
+      "pos"
+    );
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
